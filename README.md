@@ -12,7 +12,7 @@ Run with:
 
 C:\Users\jonas\source\repos\ioq3\build\Release\ioquake3.exe +set sv_pure 0 +set vm_game 0 +set vm_cgame 0 +set vm_ui 0
 
-alias .ioq3='$HOME/Code2/C/ioq3/build/Release/ioquake3 +set sv_pure 0 +set vm_game 0 +set vm_cgame 0 +set vm_ui 0'
+alias .ioq3='$HOME/dev/c/ioq3/build/Release/ioquake3 +set sv_pure 0 +set vm_game 0 +set vm_cgame 0 +set vm_ui 0'
 
 In-game settings include change of crosshair and binding crouch to ctrl.
 
