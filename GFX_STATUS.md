@@ -1,9 +1,9 @@
 # ioq3 on gfx - status
 
 ioq3 drawing, opening its window and reading its input through the gfx library
-(`$code_root_dir/Code2/General/gfx/gfx_dll/gfx`), behind the `USE_GFX` CMake option (default on).
+(`$code_root_dir/dev/x/gfx/gfx_dll/gfx`), behind the `USE_GFX` CMake option (default on).
 Work happens on the `gfx` branch; `main` stays the plain fork. The design follows ioq3-rs's
-finished renderer_gfx (`$code_root_dir/Code2/Rust/ioq3-rs`, `gfx` branch, its `GFX_STATUS.md`).
+finished renderer_gfx (`$code_root_dir/dev/rs/ioq3-rs`, `gfx` branch, its `GFX_STATUS.md`).
 This file is the current snapshot; the history is in git.
 
 **Done.** Phases 0-6 are complete on Windows: every device and window gfx builds here works
@@ -94,7 +94,7 @@ desktop size on Linux (`r_mode -2` windowed is 640x480), phase 7 when asked.
   (`libraries/jpeg.cmake` sets up jpeg only then); gfx builds with MSVC on Windows and on Linux,
   elsewhere configuration stops with a message to use `-DUSE_GFX=OFF`.
 - **gfx as a static library** (`cmake/gfx.cmake`): `add_library(gfx STATIC)` over gfx's sources at
-  `GFX_DIR` (cache path, default `$code_root_dir/Code2/General/gfx/gfx_dll/gfx`), with gfx's
+  `GFX_DIR` (cache path, default `$code_root_dir/dev/x/gfx/gfx_dll/gfx`), with gfx's
   per-platform source lists (Windows: gl3 / gl4 / gles3 / vk / d3d11 / d3d12 devices, win32 /
   sdl / glfw windows; Linux: the x11 window and the jkg device instead of the D3D / win32 ones),
   `GFX_ENABLE_TARGET_FRAMEBUFFER` public as in gfx's dll build, gfx's `/W3 /sdl /permissive-`

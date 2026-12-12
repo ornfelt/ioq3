@@ -24,7 +24,7 @@ if (-not $env:code_root_dir) {
 	Write-Host "code_root_dir is not set: gfx's shader compiler is not found" -ForegroundColor Red
 	exit 1
 }
-$CompilerSrc = Join-Path $env:code_root_dir "Code2/General/gfx/wc_compiler_rs/src/main.rs"
+$CompilerSrc = Join-Path $env:code_root_dir "dev/x/gfx/wc_compiler_rs/src/main.rs"
 $Compiler = Join-Path $WorkDir "wc_compiler_rs.exe"
 
 # subfolder, -x backends, needs glslang

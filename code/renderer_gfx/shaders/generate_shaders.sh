@@ -25,7 +25,7 @@ if [ -z "${code_root_dir:-}" ]; then
 	echo -e "\e[31mcode_root_dir is not set: gfx's shader compiler is not found\e[0m" >&2
 	exit 1
 fi
-compiler_src="$code_root_dir/Code2/General/gfx/wc_compiler_rs/src/main.rs"
+compiler_src="$code_root_dir/dev/x/gfx/wc_compiler_rs/src/main.rs"
 compiler="$work_dir/wc_compiler_rs"
 
 # subfolder:backends:needs glslang

@@ -12,7 +12,7 @@ Run with:
 
 C:\Users\jonas\source\repos\ioq3\build\Release\ioquake3.exe +set sv_pure 0 +set vm_game 0 +set vm_cgame 0 +set vm_ui 0
 
-alias .ioq3='$HOME/Code2/C/ioq3/build/Release/ioquake3 +set sv_pure 0 +set vm_game 0 +set vm_cgame 0 +set vm_ui 0'
+alias .ioq3='$HOME/dev/c/ioq3/build/Release/ioquake3 +set sv_pure 0 +set vm_game 0 +set vm_cgame 0 +set vm_ui 0'
 
 In-game settings include change of crosshair and binding crouch to ctrl.
 
@@ -26,7 +26,7 @@ Speedometer reference: https://github.com/cdev-tux/q3lite/commit/9680f69
 ## gfx
 
 On the `gfx` branch the client is being moved onto the gfx library
-(`$code_root_dir/Code2/General/gfx/gfx_dll/gfx`, compiled from source as a static library - no
+(`$code_root_dir/dev/x/gfx/gfx_dll/gfx`, compiled from source as a static library - no
 gfx.dll), so that it draws, opens its window and reads its input through gfx. The `USE_GFX` CMake option (on by default) builds it with `renderer_gfx`,
 a renderer linked into `ioquake3`; `-DUSE_GFX=OFF` builds what `main` builds. `GFX_DIR` points
 at another gfx tree. Progress, decisions and gfx gaps are in [GFX_STATUS.md](GFX_STATUS.md).

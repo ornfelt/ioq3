@@ -1,6 +1,6 @@
 # gfx.cmake - the gfx library as a static library (new file, USE_GFX)
 #
-# gfx (GFX_DIR, by default $code_root_dir/Code2/General/gfx/gfx_dll/gfx) abstracts the GL3, GL4,
+# gfx (GFX_DIR, by default $code_root_dir/dev/x/gfx/gfx_dll/gfx) abstracts the GL3, GL4,
 # GLES3, Vulkan, D3D11 and D3D12 devices and the SDL, GLFW, Win32 and X11 window systems. Its
 # sources are compiled here with the per-platform source lists, definitions and system
 # libraries of gfx's own CMakeLists.txt (the dll build), in the configuration ioq3 is built in;
@@ -27,7 +27,7 @@ if(NOT BUILD_RENDERER_GL1 AND NOT BUILD_RENDERER_GL2)
     message(FATAL_ERROR "USE_GFX needs BUILD_RENDERER_GL1 or BUILD_RENDERER_GL2")
 endif()
 
-set(GFX_DIR "$ENV{code_root_dir}/Code2/General/gfx/gfx_dll/gfx" CACHE PATH "gfx library source tree")
+set(GFX_DIR "$ENV{code_root_dir}/dev/x/gfx/gfx_dll/gfx" CACHE PATH "gfx library source tree")
 
 if(NOT EXISTS ${GFX_DIR}/src/window.c)
     message(FATAL_ERROR "gfx not found in GFX_DIR (${GFX_DIR}); set GFX_DIR or configure with -DUSE_GFX=OFF")

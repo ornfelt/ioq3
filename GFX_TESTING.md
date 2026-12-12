@@ -8,12 +8,12 @@ end.
 ## Build
 
 `code_root_dir` must be set: `cmake/gfx.cmake` compiles gfx from
-`$env:code_root_dir\Code2\General\gfx\gfx_dll\gfx` (`-DGFX_DIR=<folder>` picks another gfx tree).
+`$env:code_root_dir\dev\x\gfx\gfx_dll\gfx` (`-DGFX_DIR=<folder>` picks another gfx tree).
 gfx is compiled as a static library in the configuration ioq3 is built in, so a RelWithDebInfo or
 Release build gets a release gfx - no gfx.dll, no separate gfx build.
 
 ```powershell
-$W = "$env:code_root_dir/Code2/C/ioq3"
+$W = "$env:code_root_dir/dev/c/ioq3"
 cmake -S $W -B $W/build_gfx -G "Visual Studio 18 2026" -A x64                 # USE_GFX on (the default)
 cmake --build $W/build_gfx --config RelWithDebInfo
 cmake -S $W -B $W/build_nogfx -G "Visual Studio 18 2026" -A x64 -DUSE_GFX=OFF  # what main builds
@@ -30,7 +30,7 @@ Game data: hard-link or copy `pak0.pk3` .. `pak8.pk3` into `build_gfx\RelWithDeb
 ## Run
 
 ```powershell
-$B = "$env:code_root_dir/Code2/C/ioq3/build_gfx/RelWithDebInfo"
+$B = "$env:code_root_dir/dev/c/ioq3/build_gfx/RelWithDebInfo"
 & "$B/ioquake3.exe" +set fs_homepath "$env:TEMP\ioq3-gfx-test" +set vm_ui 1 +set vm_cgame 1 +set vm_game 1 `
     +set r_fullscreen 0 +set r_mode 4 +set r_gfxDevice gl4 +set r_gfxWindow sdl +devmap q3dm1
 ```
@@ -107,7 +107,7 @@ In a Release build (`cmake --build $W/build_gfx --config Release`, the paks in
 dlls, quitting when the demo ends:
 
 ```powershell
-$R = "$env:code_root_dir/Code2/C/ioq3/build_gfx/Release"
+$R = "$env:code_root_dir/dev/c/ioq3/build_gfx/Release"
 foreach ($renderer in "gfx", "opengl1") {
     $H = "$env:TEMP\ioq3-timedemo-$renderer"; Remove-Item $H -Recurse -Force -ErrorAction SilentlyContinue
     $p = Start-Process "$R/ioquake3.exe" -WorkingDirectory $R -PassThru -ArgumentList "+set fs_homepath $H +set cl_renderer $renderer +set logfile 2 +set sv_pure 0 +set vm_cgame 0 +set vm_ui 0 +set r_fullscreen 1 +set r_mode -2 +set r_swapInterval 0 +set com_maxfps 0 +set timedemo 1 +set nextdemo quit +demo four"
@@ -134,10 +134,10 @@ after the same feature works on gl4, and then:
 
   gfx's vk device takes it since gfx `d7fe379` (it has no geometry shaders); then the GPU;
 - run with the Khronos validation layer. ioq3-rs built one (its `GFX_TESTING.md` says how) in
-  `Code2\Rust\ioq3-rs\target\tools\vvl`; the client started from a shell with these set loads it:
+  `dev\rs\ioq3-rs\target\tools\vvl`; the client started from a shell with these set loads it:
 
   ```powershell
-  $env:VK_ADD_LAYER_PATH = "$env:code_root_dir\Code2\Rust\ioq3-rs\target\tools\vvl\build\layers\Release"
+  $env:VK_ADD_LAYER_PATH = "$env:code_root_dir\dev\rs\ioq3-rs\target\tools\vvl\build\layers\Release"
   $env:VK_INSTANCE_LAYERS = "VK_LAYER_KHRONOS_validation"
   $env:VK_KHRONOS_VALIDATION_LOG_FILENAME = "$env:TEMP\ioq3-gfx-vvl.txt"
   # ... the scripted run with +set r_gfxDevice vk ...
@@ -164,7 +164,7 @@ Built and run on Debian 13 (X11 with dwm, an AMD Renoir with Mesa radeonsi / RAD
 and GLFW). Makefiles, one configuration per build folder:
 
 ```bash
-W="$code_root_dir/Code2/C/ioq3"
+W="$code_root_dir/dev/c/ioq3"
 cmake -S "$W" -B "$W/build_gfx" -DCMAKE_BUILD_TYPE=Release && cmake --build "$W/build_gfx" -j16
 cmake -S "$W" -B "$W/build_nogfx" -DCMAKE_BUILD_TYPE=Release -DUSE_GFX=OFF && cmake --build "$W/build_nogfx" -j16
 mkdir -p "$W/build_gfx/Release/baseq3"
@@ -206,7 +206,7 @@ Run as on Windows with `/` paths and `r_gfxWindow x11` for the x11 window. What 
 - Timedemo:
 
   ```bash
-  R="$code_root_dir/Code2/C/ioq3/build_gfx/Release"; cd "$R"
+  R="$code_root_dir/dev/c/ioq3/build_gfx/Release"; cd "$R"
   for r in "+set cl_renderer gfx +set r_gfxWindow x11 +set r_gfxDevice gl4" "+set cl_renderer opengl1"; do
       H=$(mktemp -d); ./ioquake3 +set fs_homepath "$H" +set logfile 2 +set sv_pure 0 +set vm_cgame 0 \
           +set vm_ui 0 +set vm_game 0 +set r_fullscreen 1 +set r_mode -2 +set r_swapInterval 0 \
